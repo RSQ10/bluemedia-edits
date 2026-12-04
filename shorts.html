@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueMedia Edits — Short-Form Editing</title>
+<meta name="description" content="Short-form editing: gaming, talking head and trending edits for Shorts, Reels and TikToks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8FF;--ink:#0B1B3A;--mute:#546282;--line:#D9E3F5;--card:#FFFFFF;--accent:#1F5BFF;--onink:#FFFFFF;
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif}
+:root[data-theme=gold]{--bg:#0B0B0C;--ink:#F3EEE0;--mute:#A39B85;--line:#2A2823;--card:#151412;--accent:#D4AF37;--onink:#0B0B0C}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+nav .logo{font:700 20px var(--head);text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px;max-width:760px}
+h1{font:700 clamp(40px,7vw,76px)/1.04 var(--head);letter-spacing:-.025em}
+.hero p{margin-top:24px;color:var(--mute);font-size:19px;max-width:560px}
+.btn{display:inline-block;margin-top:32px;padding:14px 26px;background:var(--accent);color:var(--onink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+section{padding:64px 0}
+h2{font:700 clamp(28px,4vw,40px)/1.15 var(--head);letter-spacing:-.02em;margin-bottom:28px}
+.tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.tabs button{font:500 14px var(--body);padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:.2s}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--onink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:28px}
+.item h3{font:600 17px var(--body);margin-top:14px}
+.item p{color:var(--mute);font-size:15px;line-height:1.5}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.player video,.player iframe,.player .poster{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.poster{background:none;padding:0;border:0;cursor:pointer;display:block}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,opacity .3s}
+.poster:hover img{transform:scale(1.03);opacity:.9}
+.play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;transition:transform .2s}
+.poster:hover .play{transform:scale(1.08)}
+.play::after{content:"";margin-left:4px;border-left:16px solid #14171A;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.badge{position:absolute;left:12px;top:12px;font:500 12px var(--body);background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:999px;pointer-events:none}
+.about{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+.about .photo{aspect-ratio:4/5;border-radius:14px;background:var(--line) center/cover;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.about p+p{margin-top:16px}.about p{color:var(--mute);max-width:620px}
+.facts{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
+.facts b{display:block;font:700 28px var(--head);color:var(--ink)}.facts span{font-size:14px;color:var(--mute)}
+.creators{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.creator{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;gap:14px;align-items:center;text-decoration:none;transition:border-color .2s}
+a.creator:hover{border-color:var(--accent)}
+.creator .av{width:46px;height:46px;border-radius:50%;background:var(--line) center/cover;flex:none;display:grid;place-items:center;font:700 16px var(--head);color:var(--mute)}
+.creator b{display:block;font-weight:600;line-height:1.3}.creator small{color:var(--mute);font-size:13px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.service h3{font:700 20px var(--head)}.service .price{color:var(--accent);font-weight:600;margin:6px 0 12px}
+.service p{color:var(--mute);font-size:15px;line-height:1.55}
+.note{margin-top:24px;color:var(--mute);font-size:15px}
+.contact{text-align:center;padding:96px 0 72px}
+.contact h2{margin-bottom:12px}.contact p{color:var(--mute)}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.links a{padding:12px 22px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;transition:.2s}
+.links a:first-child{background:var(--accent);color:var(--onink);border-color:var(--accent)}
+.links a:hover{border-color:var(--accent)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){.about{grid-template-columns:1fr;gap:24px}.about .photo{max-width:200px}nav ul{gap:16px}.hero{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.player{aspect-ratio:9/16;border-radius:16px}
+.item h3{font-size:16px}
+.group{margin-bottom:56px}.group:last-child{margin-bottom:0}.gt{font:700 24px var(--head);letter-spacing:-.01em}.gd{color:var(--mute);font-size:15px;margin:2px 0 20px}
+.switch{color:var(--accent)!important;font-weight:600}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.item p{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a class="logo" href="index.html" id="logo"></a>
+    <ul><li><a href="#work">Shorts</a></li><li><a href="#creators">Creators</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a class="switch" href="index.html#work">Long-form →</a></li></ul>
+  </nav>
+  <header class="hero" id="top"><h1 id="tagline"></h1><p id="intro"></p><a class="btn" href="#work">Watch the shorts</a></header>
+  <section id="work"><h2>Short-form work</h2><div id="groups"></div></section>
+  <section id="creators"><h2>Creators I've worked with</h2><div class="creators" id="creatorList"></div></section>
+  <section id="services"><h2>What I offer</h2><div class="services" id="serviceList"></div><p class="note" id="serviceNote"></p></section>
+  <section class="contact" id="contact"><h2 id="ctaTitle"></h2><p id="ctaText"></p><div class="links" id="links"></div></section>
+  <footer id="footer"></footer>
+</div>
+<script>
+const SITE_THEME = "blue";   // "blue" = blue & white  |  "gold" = black & gold
+const SITE = {
+  name: "BlueMedia Edits",
+  tagline: "Short-form edits that stop the scroll.",
+  intro: "Vertical edits for creators: YouTube Shorts, Reels and TikToks. Gaming, talking head and trending formats, with fast pacing, captions and punchy sound.",
+  // 3 sections x 4 shorts = 12 (Gaming, Talking head, Trending). Rename the sections and swap the links/files as you like.
+  // type "file": put the mp4 in /videos (vertical 9:16). type "youtube": paste a Shorts link or ID.
+  groups: [
+    { title:"Gaming edits", desc:"Clutch plays and best moments, cut for maximum impact.", videos:[
+      { type:"file", src:"videos/short-1.mp4", poster:"", title:"Short 1", desc:"" },
+      { type:"file", src:"videos/short-2.mp4", poster:"", title:"Short 2", desc:"" },
+      { type:"file", src:"videos/short-3.mp4", poster:"", title:"Short 3", desc:"" },
+      { type:"file", src:"videos/short-4.mp4", poster:"", title:"Short 4", desc:"" }
+    ]},
+    { title:"Talking head edits", desc:"Face-to-camera videos with tight cuts, captions and zoom-ins that keep people watching.", videos:[
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 5", desc:"" },
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 6", desc:"" },
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 7", desc:"" },
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 8", desc:"" }
+    ]},
+    { title:"Trending edits", desc:"Edits built on current trends, sounds and formats.", videos:[
+      { type:"file", src:"videos/short-9.mp4", poster:"", title:"Short 9", desc:"" },
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 10", desc:"" },
+      { type:"file", src:"videos/short-11.mp4", poster:"", title:"Short 11", desc:"" },
+      { type:"youtube", url:"https://www.youtube.com/shorts/dQw4w9WgXcQ", title:"Short 12", desc:"" }
+    ]},
+  ],
+  creators: [
+    { name:"Creator A", detail:"Gaming channel", link:"", image:"" },
+    { name:"Creator B", detail:"Gaming channel", link:"", image:"" }
+  ],
+  services: [
+    { title:"Shorts, Reels & TikToks", price:"Quote on request", text:"Vertical edits with captions, hooks, sound design and fast cuts, made to hold attention in the first seconds." }
+  ],
+  serviceNote: "Pricing depends on the number of shorts and the effort involved, and it's negotiable. Message me with your project.",
+  contact: { title:"Let's grow your channel", text:"Send me your project details on X or email and I'll get back to you.",
+    links:[["Email me","mailto:yorrichijr@gmail.com"],["@bluemediaedits on X","https://x.com/bluemediaedits"]] }
+};
+document.documentElement.dataset.theme = SITE_THEME;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.title = SITE.name + " — Video Editor";
+$("logo").textContent = SITE.name;
+$("tagline").textContent = SITE.tagline;
+$("intro").textContent = SITE.intro;
+$("creatorList").innerHTML = SITE.creators.map(c => {
+  const av = c.image ? `<div class="av" style="background-image:url('${esc(c.image)}')"></div>` : `<div class="av">${esc(c.name[0])}</div>`;
+  const inner = `${av}<div><b>${esc(c.name)}</b><small>${esc(c.detail)}</small></div>`;
+  return c.link ? `<a class="creator" href="${esc(c.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="creator">${inner}</div>`;
+}).join("");
+$("serviceList").innerHTML = SITE.services.map(s => `<div class="service"><h3>${esc(s.title)}</h3><div class="price">${esc(s.price)}</div><p>${esc(s.text)}</p></div>`).join("");
+$("serviceNote").textContent = SITE.serviceNote;
+$("ctaTitle").textContent = SITE.contact.title;
+$("ctaText").textContent = SITE.contact.text;
+$("links").innerHTML = SITE.contact.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("");
+$("footer").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+
+/* ---------- Video players: only one plays at a time ---------- */
+const ytId = u => { const m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : ""); };
+
+// Return a YouTube player back to its thumbnail (this also stops it).
+function resetYouTube(box){
+  const id = box.dataset.yt;
+  box.innerHTML = `<button class="poster" aria-label="Play video"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></button><span class="badge">YouTube</span>`;
+  box.querySelector(".poster").onclick = () => startYouTube(box);
+}
+// Stop everything except the player that's about to play.
+function stopOthers(except){
+  document.querySelectorAll(".player video").forEach(v => { if (v !== except && !v.paused) v.pause(); });
+  document.querySelectorAll(".player[data-yt]").forEach(b => { if (b !== except && b.querySelector("iframe")) resetYouTube(b); });
+}
+function startYouTube(box){
+  stopOthers(box);
+  box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+
+function buildItem(v){
+  const el = document.createElement("article");
+  el.className = "item";
+  const box = document.createElement("div"); box.className = "player";
+  if (v.type === "youtube"){
+    box.dataset.yt = ytId(v.url); resetYouTube(box);
+  } else {
+    const vid = document.createElement("video");
+    vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
+    if (v.poster) vid.poster = v.poster;
+    vid.src = v.src + "#t=0.1";   // #t shows a first frame on iOS
+    vid.addEventListener("play", () => stopOthers(vid));
+    box.append(vid);
+  }
+  el.append(box);
+  el.insertAdjacentHTML("beforeend", `<h3>${esc(v.title)}</h3>${v.desc?`<p>${esc(v.desc)}</p>`:''}`);
+  return el;
+}
+
+const total = SITE.groups.reduce((n,g)=>n+g.videos.length,0);
+SITE.groups.forEach(g => {
+  const sec = document.createElement("div"); sec.className = "group";
+  sec.innerHTML = `<h3 class="gt">${esc(g.title)}</h3><p class="gd">${esc(g.desc)}</p>`;
+  const grid = document.createElement("div"); grid.className = "grid";
+  g.videos.forEach(v => grid.append(buildItem(v)));
+  sec.append(grid); $("groups").append(sec);
+});
+</script>
+</body>
+</html>
